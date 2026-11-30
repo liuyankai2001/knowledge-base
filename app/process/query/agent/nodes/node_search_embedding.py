@@ -15,3 +15,13 @@ def node_search_embedding(state):
     return {
         "embedding_chunks":[]
     }
+
+if __name__ == "__main__":
+    test_state = {
+        "session_id": "test_search_embedding_001",
+        "rewritten_query": "HAK 180 烫金机使用说明",
+        "item_names": ["hak180产品安全手册"],
+        "is_stream": False,
+    }
+    result = node_search_embedding(test_state)
+    print(result)
