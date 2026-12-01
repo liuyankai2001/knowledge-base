@@ -1,5 +1,5 @@
 from app.infra.config.providers import infra_config
-from app.shared.model import get_bge_m3_ef, generate_embeddings
+from app.shared.model import get_bge_m3_ef, generate_embeddings, get_reranker_model
 from app.shared.model.lm_utils import get_llm_client
 
 
@@ -18,5 +18,7 @@ class LLMProvider:
     def generate_embeddings(self,texts:list[str]):
         return generate_embeddings(texts)
 
+    def reranker_model(self):
+        return get_reranker_model()
 
 llm_providers = LLMProvider()
