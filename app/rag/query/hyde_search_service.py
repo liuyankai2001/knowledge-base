@@ -53,7 +53,7 @@ def deal_milvus_list(milvus_list):
     for item in milvus_list:
         entity = item.get("entity",{})
         hyde_embedding_chunks.append({
-            "id":entity["chunk_id"],
+            "chunk_id":entity["chunk_id"],
             "score":item.get("distance",0.0),
             "title":entity.get("title"),
             "file_title":entity.get("file_title"),
