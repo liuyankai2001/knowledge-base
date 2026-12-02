@@ -80,6 +80,7 @@ def invoke_query_graph(session_id: str, original_query: str, is_stream: bool):
 
     except Exception as e:
         logger.exception(f"执行查询流程报错，错误信息:{str(e)}")
+        push_to_session(session_id,SSEEvent.ERROR,{"error":f"{session_id}业务失败！原因:{str(e)}"})
         update_task_status(session_id, TASK_STATUS_FAILED)
 
 

@@ -74,15 +74,15 @@ def call_llm_deal_answer(state:QueryGraphState, answer_prompt_text:str):
     answer = ""
     # 准备模型
     llm_client = llm_providers.chat()
-    message = HumanMessage(answer_prompt_text)
+    messages = [HumanMessage(answer_prompt_text)]
     if is_stream: # 流式
-        stream = llm_client.stream(message)
+        stream = llm_client.stream(messages)
         for chunk in stream:
             # chunk.content
             push_to_session(state.get("session_id"),SSEEvent.DELTA,{'delta':chunk.content})
             answer += chunk.content
     else: # 非流式
-        response = llm_client.invoke(message)
+        response = llm_client.invoke(messages)
         answer = response.content
     state['answer'] = answer
 
