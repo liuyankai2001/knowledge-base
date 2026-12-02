@@ -17,8 +17,8 @@ def use_by_rrf(rrf_list, top: int = NODE_RRF_LIMIT_TOPK, k: int = NODE_RRF_K):
     chunk_dict: dict[str, dict] = {}  # chunk_id,chunk[去重复]
 
     for weight, current_chunks_list in rrf_list:
-        for rank, chunk in enumerate(current_chunks_list, start=1):  # chunk => {id,title,content,item_name,score,...,}
-            score_dict[chunk.get('chunk_id')] = score_dict.get(chunk.get("id"), 0.0) + weight * (1 / (k + rank))
+        for rank, chunk in enumerate(current_chunks_list, start=1):  # chunk => {chunk_id,title,content,item_name,score,...,}
+            score_dict[chunk.get('chunk_id')] = score_dict.get(chunk.get("chunk_id"), 0.0) + weight * (1 / (k + rank))
             chunk_dict.setdefault(chunk.get('chunk_id'), chunk)
 
     chunk_list = []

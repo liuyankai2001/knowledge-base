@@ -1,7 +1,7 @@
 import asyncio
 import json
 import os
-from agents.mcp import MCPServerStreamableHttp
+from agents.mcp import MCPServerSse
 
 from app.process.query.agent.state import QueryGraphState
 from app.shared.runtime.logger import logger
@@ -16,7 +16,7 @@ def get_data_and_validate(state:QueryGraphState)->str:
     return rewritten_query
 
 async def openai_mcp(rewritten_query):
-    mcp_server = MCPServerStreamableHttp(
+    mcp_server = MCPServerSse(
         name="bailian_web_search",
         params={
             'url':infra_config.mcp_config.mcp_base_url,
