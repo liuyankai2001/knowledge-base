@@ -45,4 +45,5 @@ def fuse_by_rrf(state: QueryGraphState) -> QueryGraphState:
     # 2. 封装数据结构 -> list -> [（ 权重,list -> 有顺序 -> 向量数据库查询 -> 分高）,（权重,list）]
     rrf_list = [(1.0, embedding_chunks), (1.0, hyde_embedding_chunks)]
     rrf_chunks = use_by_rrf(rrf_list)
+    state['rrf_chunks'] = rrf_chunks
     return state
