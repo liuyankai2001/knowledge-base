@@ -9,3 +9,5 @@ RERANK_GAP_ABS: float = 0.2
 RERANK_MAX_INPUT_TOKENS: int = 512
 RERANK_SUMMARY_CHAR_RATIO: float = 1.3
 RERANK_MIN_SUMMARY_CHARS: int = 50
+
+SUPPORTED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp"}
