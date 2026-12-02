@@ -9,7 +9,9 @@ wheels/
 # Virtual environments
 .venv
 .idea
-tests
+tests/*
+!tests/test_rag_eval_tester.py
+
 logs
 doc
 output
